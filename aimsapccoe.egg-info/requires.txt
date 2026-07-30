@@ -1,0 +1,6 @@
+morphscrapper
+flask
+nltk
+scikit-learn
+textstat
+langdetect

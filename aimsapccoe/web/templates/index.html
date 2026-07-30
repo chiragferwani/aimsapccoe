@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>aimsapccoe — Club Recruitment Matcher</title>
+  <meta name="description" content="College club recruitment matching powered by NLP. Score student-club fit using GitHub and portfolio data.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="page">
+
+    <header class="site-header">
+      <div class="logo-block">
+        <img src="/static/aimsa.jpeg" alt="AIMSAPCCOE Logo" class="logo-img">
+        <span class="logo-text">AIMSAPCCOE</span>
+        <span class="logo-tagline">Club Recruitment Matcher</span>
+      </div>
+    </header>
+
+    <main class="landing-main">
+      <div class="hero-block">
+        <h1 class="hero-title">WHO ARE YOU<br>TODAY?</h1>
+        <p class="hero-subtitle">
+          Powered by NLP &amp; GitHub scraping — score candidates for roles,
+          or check your own fit before you apply.
+        </p>
+      </div>
+
+      <div class="role-cards">
+        <a href="/secretary" class="role-card card--green" id="btn-secretary">
+          <div class="role-card__icon">📋</div>
+          <div class="role-card__title">I'M A<br>SECRETARY</div>
+          <div class="role-card__desc">
+            Evaluate student applicants for your club's open positions.
+            Score candidates from their GitHub &amp; portfolio.
+          </div>
+          <div class="role-card__cta">EVALUATE STUDENTS →</div>
+        </a>
+
+        <a href="/student" class="role-card card--blue" id="btn-student">
+          <div class="role-card__icon">🎓</div>
+          <div class="role-card__title">I'M A<br>STUDENT</div>
+          <div class="role-card__desc">
+            Check how well YOUR profile fits a club before you apply.
+            See a breakdown of your strengths and gaps.
+          </div>
+          <div class="role-card__cta">CHECK MY FIT →</div>
+        </a>
+      </div>
+
+      <div class="how-it-works">
+        <h2 class="section-title">HOW IT WORKS</h2>
+        <div class="steps">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <div class="step-text">Enter a position description or club website URL</div>
+          </div>
+          <div class="step-arrow">→</div>
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <div class="step-text">We scrape GitHub profile, repos &amp; portfolio</div>
+          </div>
+          <div class="step-arrow">→</div>
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <div class="step-text">NLP engine scores across 5 weighted levels</div>
+          </div>
+          <div class="step-arrow">→</div>
+          <div class="step-card">
+            <div class="step-num">04</div>
+            <div class="step-text">Get score /100 + detailed breakdown + recommendation</div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <img src="/static/aimsa.jpeg" alt="Logo" class="footer-logo">
+      <span>aimsapccoe v0.1.0 — PCCOE NLP Lab</span>
+    </footer>
+  </div>
+  <script src="/static/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+[console_scripts]
+aimsapccoe = aimsapccoe.cli:main

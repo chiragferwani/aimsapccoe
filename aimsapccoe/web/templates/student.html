@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>aimsapccoe — Student Fit Dashboard</title>
+  <meta name="description" content="Check your fit for a college club before applying using NLP scoring.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="page">
+
+    <header class="site-header">
+      <div class="logo-block">
+        <a href="/" class="logo-link">
+          <img src="/static/aimsa.jpeg" alt="AIMSAPCCOE Logo" class="logo-img">
+          <span class="logo-text">AIMSAPCCOE</span>
+        </a>
+        <span class="logo-badge badge--student">STUDENT MODE</span>
+      </div>
+      <a href="/" class="back-link">← LANDING PAGE</a>
+    </header>
+
+    <main class="dashboard-main">
+      <div class="split-layout">
+
+        <!-- ── Form Panel ── -->
+        <div class="control-panel">
+          <div class="neo-card card--student">
+            <h2 class="panel-title">FIT CHECKER</h2>
+            <form id="evaluation-form" data-type="student">
+
+              <div class="form-group">
+                <label for="club_website_url" class="form-label">Club Website URL</label>
+                <input type="url" id="club_website_url" name="club_website_url" class="form-control"
+                  placeholder="https://codingclub.example.com or any club webpage" required>
+                <small class="form-hint">We scrape this site once to get the club's profile, events, and focus areas.</small>
+              </div>
+
+              <div class="form-group">
+                <label for="github_url" class="form-label">Your GitHub Profile URL</label>
+                <input type="url" id="github_url" name="github_url" class="form-control"
+                  placeholder="https://github.com/yourusername" required>
+              </div>
+
+              <div class="form-group">
+                <label for="portfolio_url" class="form-label">Your Portfolio URL (Optional)</label>
+                <input type="url" id="portfolio_url" name="portfolio_url" class="form-control"
+                  placeholder="https://yourusername.github.io or personal portfolio">
+              </div>
+
+              <button type="submit" class="neo-btn btn--student" id="btn-submit">
+                EVALUATE MY FIT
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- ── Results Panel ── -->
+        <div class="results-panel">
+
+          <!-- Loading -->
+          <div class="neo-card loading-card hidden" id="loading-state">
+            <div class="spinner"></div>
+            <h3 class="loading-title">ANALYSING FIT...</h3>
+            <p class="loading-desc">Fetching the club website description, scraping your GitHub profile &amp; repos, and measuring your match score across all 5 levels.</p>
+          </div>
+
+          <!-- Error -->
+          <div class="neo-card card--red error-card hidden" id="error-state">
+            <h3 class="error-title">⛔ EVALUATION FAILED</h3>
+            <p class="error-desc" id="error-message"></p>
+            <details class="error-details hidden" id="error-details-container">
+              <summary>Show Technical Detail</summary>
+              <pre id="error-traceback"></pre>
+            </details>
+          </div>
+
+          <!-- Idle -->
+          <div class="neo-card card--white idle-card" id="idle-state">
+            <div class="idle-graphic">🎓</div>
+            <h3 class="idle-title">Check Your Match Score</h3>
+            <p class="idle-desc">Provide the target club URL and your profile links, then click Evaluate My Fit.</p>
+          </div>
+
+          <!-- Results -->
+          <div class="results-container hidden" id="results-content">
+
+            <!-- Summary -->
+            <div class="neo-card result-summary-card">
+              <div class="summary-top">
+                <div class="score-display">
+                  <span class="score-num" id="res-score">0</span>
+                  <span class="score-slash">/100</span>
+                </div>
+                <div class="recommendation-display">
+                  <div class="rec-label">FIT VERDICT:</div>
+                  <div class="rec-badge" id="res-rec-badge">—</div>
+                </div>
+              </div>
+              <p class="scraped-info" id="res-scraped-info"></p>
+              <div class="warning-alert hidden" id="res-warning-box">
+                <strong>Warnings:</strong>
+                <ul id="res-warning-list"></ul>
+              </div>
+            </div>
+
+            <!-- 5-Level Breakdown -->
+            <h3 class="section-heading">5-LEVEL METRIC BREAKDOWN</h3>
+            <div class="metrics-grid">
+
+              <!-- Level 1 -->
+              <div class="neo-card metric-card" id="card-l1">
+                <div class="metric-header">
+                  <span class="metric-num">L1</span>
+                  <span class="metric-title">Language &amp; Word Count</span>
+                  <span class="metric-points"><span id="res-l1-score">0</span>/10</span>
+                </div>
+                <div class="progress-bar-container">
+                  <div class="progress-bar bg--l1" id="res-l1-bar" style="width:0%"></div>
+                </div>
+                <p class="metric-desc" id="res-l1-desc"></p>
+                <details class="metric-dropdown">
+                  <summary>View Detailed Analysis</summary>
+                  <div class="metric-dropdown-content" id="res-l1-detail"></div>
+                </details>
+              </div>
+
+              <!-- Level 2 -->
+              <div class="neo-card metric-card" id="card-l2">
+                <div class="metric-header">
+                  <span class="metric-num">L2</span>
+                  <span class="metric-title">Vocabulary Richness</span>
+                  <span class="metric-points"><span id="res-l2-score">0</span>/20</span>
+                </div>
+                <div class="progress-bar-container">
+                  <div class="progress-bar bg--l2" id="res-l2-bar" style="width:0%"></div>
+                </div>
+                <p class="metric-desc" id="res-l2-desc"></p>
+                <details class="metric-dropdown">
+                  <summary>View Detailed Analysis</summary>
+                  <div class="metric-dropdown-content" id="res-l2-detail"></div>
+                </details>
+              </div>
+
+              <!-- Level 3 -->
+              <div class="neo-card metric-card" id="card-l3">
+                <div class="metric-header">
+                  <span class="metric-num">L3</span>
+                  <span class="metric-title">Keyword Match (TF-IDF)</span>
+                  <span class="metric-points"><span id="res-l3-score">0</span>/30</span>
+                </div>
+                <div class="progress-bar-container">
+                  <div class="progress-bar bg--l3" id="res-l3-bar" style="width:0%"></div>
+                </div>
+                <p class="metric-desc" id="res-l3-desc"></p>
+                <details class="metric-dropdown">
+                  <summary>View Detailed Analysis</summary>
+                  <div class="metric-dropdown-content" id="res-l3-detail"></div>
+                </details>
+              </div>
+
+              <!-- Level 4 -->
+              <div class="neo-card metric-card" id="card-l4">
+                <div class="metric-header">
+                  <span class="metric-num">L4</span>
+                  <span class="metric-title">Readability Index</span>
+                  <span class="metric-points"><span id="res-l4-score">0</span>/15</span>
+                </div>
+                <div class="progress-bar-container">
+                  <div class="progress-bar bg--l4" id="res-l4-bar" style="width:0%"></div>
+                </div>
+                <p class="metric-desc" id="res-l4-desc"></p>
+                <details class="metric-dropdown">
+                  <summary>View Detailed Analysis</summary>
+                  <div class="metric-dropdown-content" id="res-l4-detail"></div>
+                </details>
+              </div>
+
+              <!-- Level 5 -->
+              <div class="neo-card metric-card" id="card-l5">
+                <div class="metric-header">
+                  <span class="metric-num">L5</span>
+                  <span class="metric-title">Parts of Speech Analysis</span>
+                  <span class="metric-points"><span id="res-l5-score">0</span>/25</span>
+                </div>
+                <div class="progress-bar-container">
+                  <div class="progress-bar bg--l5" id="res-l5-bar" style="width:0%"></div>
+                </div>
+                <p class="metric-desc" id="res-l5-desc"></p>
+                <details class="metric-dropdown">
+                  <summary>View Detailed Analysis</summary>
+                  <div class="metric-dropdown-content" id="res-l5-detail"></div>
+                </details>
+              </div>
+
+            </div><!-- /metrics-grid -->
+          </div><!-- /results-content -->
+        </div><!-- /results-panel -->
+      </div><!-- /split-layout -->
+    </main>
+
+    <footer class="site-footer">
+      <img src="/static/aimsa.jpeg" alt="Logo" class="footer-logo">
+      <span>aimsapccoe v0.1.0 — Student Fit Hub</span>
+    </footer>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
